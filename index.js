@@ -16,10 +16,19 @@ const client = new Client({
   // 🎡 wheel configs
 const wheels = {
   lowstakes: [10, 20, 30, 40, 50],
-
   highstakes: [100, 110, 120, 130, 140, 150],
-
-  angel: [111, 222, 333, 444, 555]
+  angel: [111, 222, 333, 444, 555],
+  dommes: [
+    'Princess Sel',
+    'Darling Mia',
+    'Princess Amanda',
+    'Mommy Rawpunzl',
+    'Princess Cleo',
+    'Miss Holly',
+    'Empress Morgan',
+    'Mistress Xena',
+    'Miss Eden Taylor'
+  ]
 };
 
 // 🧠 memory (cooldown + logs)
@@ -40,7 +49,8 @@ const commands = [
         .addChoices(
   { name: 'Low Stakes', value: 'lowstakes' },
   { name: 'High Stakes', value: 'highstakes' },
-  { name: 'Angel', value: 'angel' }
+  { name: 'Angel', value: 'angel' },
+  { name: 'Domme Roulette', value: 'dommes' }
 )
     )
 ].map(command => command.toJSON());
@@ -100,7 +110,7 @@ client.on('interactionCreate', async interaction => {
 // 🎲 random amount from selected wheel
 const amount = wheel[Math.floor(Math.random() * wheel.length)];
 
-    const result = `$${amount}`;
+    const result = type === 'dommes' ? amount : `$${amount}`;
 
     await interaction.reply("🎡 Spinning...");
 
@@ -116,14 +126,14 @@ const amount = wheel[Math.floor(Math.random() * wheel.length)];
 
       // 💎 embed (clean + controlled)
       const embed = new EmbedBuilder()
-        .setTitle("💸 Lucky You!")
-        .setDescription("Yummy! You owe...")
-        .addFields(
-          { name: "Amount", value: `**${result}**`, inline: true },
-          { name: "Tier", value: type, inline: true },
-        )
-        .setFooter({ text: `Logged • ${interaction.user.username}` })
-        .setColor(0xff4d6d);
+  .setTitle(type === 'dommes' ? "🎀 Fate Has Chosen!" : "💸 Lucky You!")
+  .setDescription(type === 'dommes' ? "Your lucky Domme is..." : "Yummy! You owe...")
+  .addFields(
+    { name: type === 'dommes' ? "Selected Domme" : "Amount", value: `**${result}**`, inline: true },
+    { name: "Tier", value: type === 'dommes' ? "Domme Roulette" : type, inline: true }
+  )
+  .setFooter({ text: `Logged • ${interaction.user.username}` })
+  .setColor(0xff4d6d);
 
       await interaction.editReply({
         content: "",
