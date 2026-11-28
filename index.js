@@ -126,10 +126,12 @@ const amount = wheel[Math.floor(Math.random() * wheel.length)];
 
       // 💎 embed (clean + controlled)
       const embed = new EmbedBuilder()
-  .setTitle(type === 'dommes' ? "🎀 Fate Has Chosen!" : "💸 Lucky You!")
-  .setDescription(type === 'dommes' ? "Your lucky Domme is..." : "Yummy! You owe...")
-  .addFields(
-    { name: type === 'dommes' ? "\u200B" : "Amount", value: `**${result}**`, inline: true }
+  .setTitle(type === 'dommes' ? "🎀 Lucky you, your Domme is…" : "💸 Lucky You!")
+.setDescription(type === 'dommes' ? `**${result}**\n\nNow send. ♡` : "You owe...")
+.addFields(
+    ...(type === 'dommes' ? [] : [
+        { name: "Amount", value: `**${result}**`, inline: true }
+    ])
 )
   .setFooter({ text: `Logged • ${interaction.user.username}` })
   .setColor(0xff4d6d);
