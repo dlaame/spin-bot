@@ -129,9 +129,8 @@ const amount = wheel[Math.floor(Math.random() * wheel.length)];
   .setTitle(type === 'dommes' ? "🎀 Fate Has Chosen!" : "💸 Lucky You!")
   .setDescription(type === 'dommes' ? "Your lucky Domme is..." : "Yummy! You owe...")
   .addFields(
-    { name: type === 'dommes' ? "Selected Domme" : "Amount", value: `**${result}**`, inline: true },
-    { name: "Tier", value: type === 'dommes' ? "Domme Roulette" : type, inline: true }
-  )
+    { name: type === 'dommes' ? "\u200B" : "Amount", value: `**${result}**`, inline: true }
+)
   .setFooter({ text: `Logged • ${interaction.user.username}` })
   .setColor(0xff4d6d);
 
