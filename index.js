@@ -16,7 +16,7 @@ const client = new Client({
   // 🎡 wheel configs
 const wheels = {
   lowstakes: [10, 20, 30, 40, 50],
-  highstakes: [100, 110, 120, 130, 140, 150],
+  highstakes: [50, 60, 70, 80, 90, 100],
   angel: [111, 222, 333, 444, 555],
   dommes: [
     'Princess Sel',
