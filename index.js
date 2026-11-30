@@ -60,23 +60,15 @@ const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
 (async () => {
     try {
-        // Remove old global /spin command
-        await rest.put(
-            Routes.applicationCommands(process.env.CLIENT_ID),
-            { body: [] }
-        );
+    // Register /spin globally
+    await rest.put(
+      Routes.applicationCommands(process.env.CLIENT_ID),
+      { body: commands }
+    );
 
-        // Register /spin to this server
-        await rest.put(
-            Routes.applicationGuildCommands(
-                process.env.CLIENT_ID,
-                '1493034578867261523'
-            ),
-            { body: commands }
-        );
-
-        console.log('✅ /spin registered to the server');
-    } catch (error) {
+    console.log('✅ /spin registered globally');
+    } catch 
+(error) {
         console.error('❌ Failed to register /spin:', error);
     }
 })();
